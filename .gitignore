@@ -1,0 +1,50 @@
+# --- Environment files ---
+.env
+
+# --- Virtual environment ---
+venv/
+ENV/
+env/
+.venv/
+
+# --- Python cache & bytecode ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Logs & temp files ---
+*.log
+*.pot
+*.pyproj
+*.tmp
+*.bak
+*.swp
+
+# --- OS-specific files ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+Desktop.ini
+
+# --- IDE / Editor files ---
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# --- Test & build folders ---
+dist/
+build/
+*.egg-info/
+
+# --- Flask specific ---
+instance/
+*.db
+*.sqlite3
+
+# --- Node/npm (in case you use frontend) ---
+node_modules/
+
+# --- Others ---
+__MACOSX/

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Weather App</title>
+  <link rel="shortcut icon" href="{{ url_for('static', filename='weather.png') }}" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .bg-gif {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      filter: brightness(1.08) contrast(1.08);
+      transition: opacity 0.6s ease-in-out;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.25);
+      z-index: -1;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <img id="weatherGif" src="{{ url_for('static', filename='gifs/clear_sky.gif') }}" class="bg-gif" />
+  <div class="overlay"></div>
+
+  <main class="p-6 min-h-screen flex flex-col items-center justify-center text-center">
+    <section class="glass p-8 rounded-3xl w-full max-w-md">
+      <h1 class="text-3xl md:text-4xl font-bold mb-6 tracking-wide drop-shadow-lg">🌤️ Modern Weather App</h1>
+
+      <div class="flex gap-2 mb-6 justify-center">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Enter city..."
+          class="rounded-lg p-2 px-4 bg-white/20 text-white w-60 focus:outline-none focus:ring-2 focus:ring-white/40"
+        />
+        <button
+          id="searchButton"
+          class="bg-white/25 hover:bg-white/40 transition text-white rounded-lg px-4 py-2 font-semibold">
+          Search
+        </button>
+      </div>
+
+      <div id="weatherCard" class="hidden transition-all duration-300 ease-in-out">
+        <h2 id="locationName" class="text-2xl font-semibold mb-1"></h2>
+        <p id="weatherDescription" class="mb-4 italic text-gray-200"></p>
+        <div class="text-7xl font-bold mb-3">
+          <span id="temperature"></span><span class="text-3xl align-top">°C</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 text-sm text-gray-200 mt-4">
+          <p>Feels Like: <span id="feelsLike"></span>°C</p>
+          <p>Humidity: <span id="humidity"></span>%</p>
+          <p>Wind Speed: <span id="windSpeed"></span> km/h</p>
+          <p>Pressure: <span id="pressure"></span> mb</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function changeBackgroundGif(gifPath) {
+      const gif = document.getElementById('weatherGif');
+      gif.style.opacity = 0;
+      setTimeout(() => {
+        gif.src = `/static/${gifPath}`;
+        gif.style.opacity = 1;
+      }, 500);
+    }
+
+    function renderWeather(data) {
+      document.getElementById('locationName').textContent = `${data.city}, ${data.country}`;
+      document.getElementById('weatherDescription').textContent = data.description;
+      document.getElementById('temperature').textContent = data.temperature;
+      document.getElementById('feelsLike').textContent = data.feels_like;
+      document.getElementById('humidity').textContent = data.humidity;
+      document.getElementById('windSpeed').textContent = data.wind_speed;
+      document.getElementById('pressure').textContent = data.pressure;
+      document.getElementById('weatherCard').classList.remove('hidden');
+      changeBackgroundGif(data.gif_path);
+    }
+
+    async function fetchWeather(city) {
+      if (!city) return alert("Please enter a city name!");
+      try {
+        const res = await fetch("/get_weather", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ city })
+        });
+        const data = await res.json();
+        if (data.error) return alert(data.error);
+        renderWeather(data);
+      } catch (err) {
+        alert("Failed to fetch weather data. Try again.");
+        console.error(err);
+      }
+    }
+
+    document.getElementById("searchButton").addEventListener("click", () => {
+      const city = document.getElementById("searchInput").value.trim();
+      fetchWeather(city);
+    });
+
+    document.getElementById("searchInput").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") fetchWeather(e.target.value.trim());
+    });
+  </script>
+</body>
+</html>

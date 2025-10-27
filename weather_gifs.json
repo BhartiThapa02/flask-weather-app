@@ -1,0 +1,7 @@
+{
+  "sunny": ["sunny", "clear", "bright"],
+  "cloudy": ["cloud", "overcast", "mist", "fog", "haze"],
+  "rainy": ["rain", "drizzle", "shower"],
+  "thunder": ["thunder", "storm", "lightning"],
+  "snowy": ["snow", "sleet", "blizzard"]
+}
