@@ -30,7 +30,9 @@ It dynamically updates the background GIF based on real-time weather conditions 
 
 ## 🎥 Live Demo / Preview
 
-▶️ [Watch Demo Video (MP4)](static/preview/weather_app_demo.mp4)
+[![Live Demo Thumbnail](static/preview/preview.png)](static/preview/weather_forecast_demo_video.mp4)
+
+Click the image to watch the video.
 
 ---
 
@@ -90,12 +92,15 @@ Weather conditions are mapped in weather_gifs.json:
 json
 Copy code
 {
-  "sunny": ["sunny", "clear", "bright"],
-  "cloudy": ["cloud", "overcast", "mist", "fog", "haze"],
-  "rainy": ["rain", "drizzle", "shower"],
-  "thunder": ["thunder", "storm", "lightning"],
-  "snowy": ["snow", "sleet", "blizzard"]
+  "sunny": ["sunny", "clear", "bright", "hot"],
+  "cloudy": ["cloudy", "overcast", "partly cloudy", "mostly cloudy"],
+  "rainy": ["rain", "drizzle", "showers", "light rain", "heavy rain", "rainstorm"],
+  "thunder": ["thunder", "thunderstorm", "lightning", "storm", "tornado"],
+  "snowy": ["snow", "sleet", "hail", "blizzard", "ice"],
+  "fog": ["fog", "mist", "haze", "smoke", "smog"],
+  "windy": ["wind", "breezy", "gust", "windy"]
 }
+
 This allows you to add or modify weather conditions easily without editing Python code.
 
 💡 Customization Tips
@@ -115,11 +120,9 @@ Deploy on Render
 Push your project to GitHub.
 
 Go to Render.com.
-
 Create a new Web Service, connect your GitHub repo.
 
 Add your environment variable:
-
 ini
 Copy code
 WEATHERSTACK_API_KEY=your_api_key_here

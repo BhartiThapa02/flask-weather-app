@@ -1,7 +1,9 @@
 {
-  "sunny": ["sunny", "clear", "bright"],
-  "cloudy": ["cloud", "overcast", "mist", "fog", "haze"],
-  "rainy": ["rain", "drizzle", "shower"],
-  "thunder": ["thunder", "storm", "lightning"],
-  "snowy": ["snow", "sleet", "blizzard"]
+  "sunny": ["sunny", "clear", "bright", "hot"],
+  "cloudy": ["cloudy", "overcast", "partly cloudy", "mostly cloudy"],
+  "rainy": ["rain", "drizzle", "showers", "light rain", "heavy rain", "rainstorm"],
+  "thunder": ["thunder", "thunderstorm", "lightning", "storm", "tornado"],
+  "snowy": ["snow", "sleet", "hail", "blizzard", "ice"],
+  "fog": ["fog", "mist", "haze", "smoke", "smog"],
+  "windy": ["wind", "breezy", "gust", "windy"]
 }
