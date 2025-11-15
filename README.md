@@ -28,11 +28,12 @@ It dynamically updates the background GIF based on real-time weather conditions 
 
 ---
 
+
 ## 🎥 Live Demo / Preview
 
-[![Live Demo Thumbnail](static/preview/preview.png)](static/preview/weather_forecast_demo_video.mp4)
+[![Modern Weather App Demo](static/preview/preview.png)](https://youtu.be/zUUxPNJgETk)
 
-Click the image to watch the video.
+▶ **Click the image to watch the full demo on YouTube**
 
 ---
 
@@ -95,11 +96,10 @@ Copy code
   "sunny": ["sunny", "clear", "bright", "hot"],
   "cloudy": ["cloudy", "overcast", "partly cloudy", "mostly cloudy"],
   "rainy": ["rain", "drizzle", "showers", "light rain", "heavy rain", "rainstorm"],
-  "thunder": ["thunder", "thunderstorm", "lightning", "storm", "tornado"],
-  "snowy": ["snow", "sleet", "hail", "blizzard", "ice"],
-  "fog": ["fog", "mist", "haze", "smoke", "smog"],
-  "windy": ["wind", "breezy", "gust", "windy"]
+  "fog": ["fog", "mist", "haze", "smoke", "smog"]
+
 }
+
 
 This allows you to add or modify weather conditions easily without editing Python code.
 

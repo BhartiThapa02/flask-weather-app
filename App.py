@@ -18,11 +18,8 @@ gif_paths = {
     "sunny": "gifs/sunny1.gif",
     "cloudy": "gifs/cloudy.gif",
     "rainy": "gifs/rain.gif",
-    "thunder": "gifs/thunder.gif",
-    "snowy": "gifs/snow.gif",
-    "default": "gifs/clear_sky.gif",
     "fog":"gifs/mist.gif",
-    "windy": "gifs/windy.gif"
+    "default": "gifs/clear_sky.gif",
 }
 
 
